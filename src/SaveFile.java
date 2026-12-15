@@ -1,67 +1,41 @@
-import java.io.*;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 
-
-/**
- * The type Save file.
- * for save messages of the game in a text file.
- *
- * @author Erfanm5152
- * @version 0.1
- */
+/** Saves and reads the chat transcript for one game. */
 public class SaveFile {
-    // save file of the game
-    private File file;
-    // write on save file
-    private PrintWriter printWriter;
+    private final Path file;
+    private final PrintWriter printWriter;
 
-    /**
-     * Instantiates a new Save file.
-     *
-     * @param fileName the file name
-     */
     public SaveFile(String fileName) {
-        this.file = new File("saves" + File.separator + fileName + ".txt");
+        Path directory = Path.of("saves");
+        file = directory.resolve(fileName + ".txt");
         try {
-            file.createNewFile();
-            OutputStream outputStream = new FileOutputStream(file, true);
-            this.printWriter = new PrintWriter(outputStream, true);
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
+            Files.createDirectories(directory);
+            printWriter = new PrintWriter(Files.newBufferedWriter(
+                    file, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.APPEND), true);
         } catch (IOException e) {
-            e.printStackTrace();
+            throw new UncheckedIOException("Could not open the game transcript.", e);
         }
     }
 
-    /**
-     * Read string from file.
-     *
-     * @return saved messages.
-     */
     public synchronized String read() {
-        String temp = "";
         try {
-            temp = "S-----O-----H\n" + new String(Files.readAllBytes(Path.of(file.getPath())));
+            return "S-----O-----H\n" + Files.readString(file, StandardCharsets.UTF_8) + "E-----O-----H";
         } catch (IOException e) {
-            e.printStackTrace();
+            return "The game transcript could not be read.";
         }
-        return temp + "E-----O-----H";
     }
 
-    /**
-     * Write message to the file.
-     *
-     * @param msg the msg
-     */
     public synchronized void write(String msg) {
         printWriter.println(msg);
     }
 
-    /**
-     * Close stream.
-     */
-    public void close() {
+    public synchronized void close() {
         printWriter.close();
     }
 }
