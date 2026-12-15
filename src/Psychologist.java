@@ -21,8 +21,8 @@ public class Psychologist extends Citizen {
     public void run() {
         Handler temp = getHandler();
         Scanner scanner = temp.getScanner();
-        temp.getGameServer().sendMsg("yek nafar ra entekhab konid : (mitavanid kasi ra entekhab nakonid " +
-                "baraye in kar chizi vared konid)" +
+        temp.getGameServer().sendMsg("Choose a player, or " +
+                "press Enter to skip: " +
                 temp.getGameServer().getNames().toString(), temp);
         String chosenName = scanner.nextLine().strip();
         if (!temp.getGameServer().isNameInGame(chosenName)) {

@@ -28,7 +28,7 @@ public class DoctorLecter extends Mafia {
         Scanner scanner = temp.getScanner();
         boolean finish = false;
         do {
-            temp.getGameServer().sendMsg("yek nafar ra entekhab konid : " +
+            temp.getGameServer().sendMsg("Choose a player: " +
                     temp.getGameServer().getNames().toString(), temp);
             String chosenName = scanner.nextLine().strip();
             if (!temp.getGameServer().isNameInGame(chosenName)) {

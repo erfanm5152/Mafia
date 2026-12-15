@@ -31,7 +31,7 @@ public class DieHard extends Citizen {
         Scanner scanner = temp.getScanner();
         String choice = "";
         if (limitations > 0) {
-            temp.getGameServer().sendMsg("aya estelam mikhahid ? (Y/N)", temp);
+            temp.getGameServer().sendMsg("Do you want a report on the remaining roles? (Y/N)", temp);
             choice = scanner.nextLine().strip();
             if (choice.equalsIgnoreCase("y")) {
                 temp.getGameServer().setInquiry(true);
@@ -40,7 +40,7 @@ public class DieHard extends Citizen {
                 temp.getGameServer().setInquiry(false);
             }
         } else {
-            temp.getGameServer().sendMsg("tedad estlam ha tamam shod.", temp);
+            temp.getGameServer().sendMsg("You have used all your role reports.", temp);
         }
         System.out.println(choice + "<------" + toString());
     }

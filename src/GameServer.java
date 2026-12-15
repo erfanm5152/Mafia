@@ -51,7 +51,7 @@ public class GameServer {
      */
     public void initialize() {
         if (numberOfPlayers < 5) {
-            sendToAll("Server: tedad kam ast.\nbye bye");
+            sendToAll("The game needs at least five players.");
             sendToAll("exit");
             stopAll();
             System.exit(1);
@@ -146,13 +146,13 @@ public class GameServer {
      */
     public void startServer() throws IOException {
         System.out.println("port : " + port);
-        System.out.println("server montazer ast.");
+        System.out.println("Waiting for players.");
         int i = 0;
         numberOfPlayers = 1;
 
         while (i < numberOfPlayers) {
             Socket socket = welcomingSocket.accept();
-            System.out.println("client vasl shod.");
+            System.out.println("A player connected.");
             Handler client = new Handler(socket, "", this);
             if (i == 0) {// get number of players from the first client
                 if (!setNumberOfPlayers(client)) {
@@ -164,10 +164,10 @@ public class GameServer {
                 clients.add(client);
             }
             new Thread(client).start();
-            sendMsg("be server man khosh amdid.", client);
+            sendMsg("Welcome to the Mafia server.", client);
             i++;
         }
-        System.out.println("tamam");
+        System.out.println("All players connected. Waiting for every player to type start.");
         startGame();
     }
 
@@ -267,7 +267,7 @@ public class GameServer {
             if (isValidVoting) {
                 votedDeath();
             } else {
-                sendToAll("mayor ray giri ra molgha kard.");
+                sendToAll("The Mayor canceled the vote.");
             }
             if (finish()) {
                 break;
@@ -291,8 +291,8 @@ public class GameServer {
     public void sendNewsOfPsychologist() {
         for (Handler handler : clients) {
             if (handler.getPerson().isPsychologicalSilence()) {
-                sendMsg("shoma baraye yek rooz saket shodid.", handler);
-                sendToAll(handler, handler.getName() + " baraye yek rooz tavastot ravanshenas saket shod.");
+                sendMsg("You have been silenced for one day.", handler);
+                sendToAll(handler, handler.getName() + " was silenced for one day by the Psychologist.");
             }
         }
     }
@@ -456,7 +456,7 @@ public class GameServer {
      * Mayor move.
      */
     public void mayorMove() {
-        sendToAll("nobat shahrdar ast.");
+        sendToAll("It is the Mayor's turn.");
         Handler mayor = getRoleHandler("Mayor");
         sendMsg("MayorRole", mayor);
         try {
@@ -548,10 +548,10 @@ public class GameServer {
     public void end() {
         sendToAll(namesAndRoles());
         if (winCitizens()) {
-            sendToAll("shahr piroz shod !!!");
+            sendToAll("The town wins!");
         }
         if (winMafia()) {
-            sendToAll("Mafia shahr ra shekast dad!!!");
+            sendToAll("The Mafia wins!");
         }
     }
 
@@ -575,15 +575,15 @@ public class GameServer {
     public void votedDeath() {
         ArrayList<Handler> voted = votedClients();
         if (voted.get(0).getPerson().numberOfVotes() == 0) {
-            sendToAll("kasi az bazi kharej nashod.");
+            sendToAll("No player was eliminated.");
             return;
         }
         Random random = new Random();
         Handler handler = voted.get(random.nextInt(voted.size()));
         if (handler.getPerson().isAlive()) {
-            sendToAll(handler.getName() + " ba ray giri kharej shod.");
+            sendToAll(handler.getName() + " was eliminated by the vote.");
             handler.getPerson().setAlive(false);
-            sendMsg("baraye khoroj az bazi \"exit\" ra vared konid.", handler);
+            sendMsg("Type \"exit\" to leave the game.", handler);
         }
     }
 
@@ -624,7 +624,7 @@ public class GameServer {
      * Voting.
      */
     public void voting() {
-        sendToAll("zamane ray giri fara resid. ");
+        sendToAll("Voting has started.");
         sendToAll("players: " + getNames().toString());
         try {
             Thread.sleep(10000);
@@ -672,8 +672,8 @@ public class GameServer {
      * @return the help message
      */
     public String help() {
-        return "az hala be bad shoma be onvoan yek mafia ya shahrvand dar bazi hozor darid\n va bayad talash konid ke" +
-                "team shoma barande shavad.";
+        return "You are playing for the Mafia or the town. " +
+                "Help your team win.";
     }
 
     /**
@@ -711,7 +711,7 @@ public class GameServer {
                 Person tempPerson = temp.getPerson();
                 if (tempPerson instanceof Mafia && tempPerson.isAlive()) {
                     temp.setPerson(new GodFatherSuccessor((Mafia) tempPerson));
-                    sendMsg("shoma janeshin GodFather hastid.", temp);
+                    sendMsg("You have succeeded the Godfather.", temp);
                     return;
                 }
             }
@@ -732,7 +732,7 @@ public class GameServer {
             Person role = persons.get(i);
             clients.get(i).setPerson(role);
             role.setHandler(clients.get(i));
-            sendMsg("naghshe shoma : " + role.toString(), clients.get(i));
+            sendMsg("Your role: " + role.toString(), clients.get(i));
         }
         swapGodfatherEndOfMafia();
     }

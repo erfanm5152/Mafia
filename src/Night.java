@@ -28,8 +28,8 @@ public class Night {
     public void start() {
         refreshHealth();
         gameServer.muteEvery();
-        gameServer.sendToAll("shab mishavad\n" +
-                "va hame be khab miravand.");
+        gameServer.sendToAll("Night falls.\n" +
+                "Everyone goes to sleep.");
         if (gameServer.isIntroduction()) {
             gameServer.introduction();
             gameServer.setIntroduction(false);
@@ -62,7 +62,7 @@ public class Night {
         for (Handler handler : gameServer.getClients()) {
             if (handler.getPerson().getHealth() <= 0) {
                 handler.getPerson().setAlive(false);
-                gameServer.sendMsg("shoma dar sgab koshte shodid.", handler);
+                gameServer.sendMsg("You were eliminated overnight.", handler);
             }
         }
     }

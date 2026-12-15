@@ -23,7 +23,7 @@ public class Mayor extends Citizen {
     public void run() {
         Handler mayor = getHandler();
         Scanner scanner = getHandler().getScanner();
-        mayor.getGameServer().sendMsg("aya ray giri molgha shavad ? (Y/N)", mayor);
+        mayor.getGameServer().sendMsg("Cancel the vote? (Y/N)", mayor);
         String choice = scanner.nextLine().strip();
         System.out.println(choice + "<-------Mayor");
         if (choice.equalsIgnoreCase("Y")) {

@@ -27,7 +27,7 @@ public class Mafia extends Person {
     public void run() {
         Handler temp = getHandler();
         Scanner scanner = temp.getScanner();
-        temp.getGameServer().sendMsg("yek nafar ra entekhab konid :(tanha yek payam baraye Mafia) " +
+        temp.getGameServer().sendMsg("Send one message to your Mafia teammates. Players: " +
                 temp.getGameServer().getNames().toString(), temp);
         String msg = scanner.nextLine().strip();
         temp.getGameServer().sendMsgToMafia(temp.getName() + " : " + msg, temp);

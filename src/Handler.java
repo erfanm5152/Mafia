@@ -98,7 +98,7 @@ public class Handler implements Runnable {
     public void getNameFromClient() {
         String name = null;
         do {
-            printWriter.println("name ra vared konid : ");
+            printWriter.println("Enter your name:");
             name = scanner.nextLine().strip();
         } while (gameServer.getNames().contains(name));
         setName(name);
@@ -140,7 +140,7 @@ public class Handler implements Runnable {
         } else if (msg.equals("exit")) {// for exit from server
 //            gameServer.removeVote(this);
             printWriter.println("exit");
-            gameServer.sendToAll(name + " az bazi kharej shod.");
+            gameServer.sendToAll(name + " left the game.");
             person.setAlive(false);
             closAll();
         } else if (msg.equals("history")) {// for read from file and show history of messages

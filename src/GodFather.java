@@ -22,7 +22,7 @@ public class GodFather extends Mafia {
     public void run() {
         Handler temp = getHandler();
         Scanner scanner = temp.getScanner();
-        temp.getGameServer().sendMsg("yek nafar ra baraye koshtan entekhab konid :" +
+        temp.getGameServer().sendMsg("Choose a player to target: " +
                 temp.getGameServer().getNames().toString(), temp);
         String chosenName = scanner.nextLine().strip();
         if (!temp.getGameServer().isNameInGame(chosenName)) {

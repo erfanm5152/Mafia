@@ -27,7 +27,7 @@ public class Voting {
      */
     public synchronized void startVoting() {
         ExecutorService pool = Executors.newCachedThreadPool();
-        gameServer.sendToAll("zamane ray giri fara resid. ");
+        gameServer.sendToAll("Voting has started.");
         gameServer.sendToLives("players: " + gameServer.getNames().toString());
         for (Handler handler : gameServer.getClients()) {
             if (handler.getPerson().isAlive()) {
