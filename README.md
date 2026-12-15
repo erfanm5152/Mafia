@@ -23,3 +23,15 @@ java -cp build Client
 3. Follow the prompts for your role and for voting. During daytime discussion, enter a line to chat. Enter `history` to see the transcript, or `exit` to leave after the game starts.
 
 Clients connect to the server on the same computer. The server saves the chat transcript in `saves/<port>.txt`.
+
+## Match screenshots
+
+These terminal captures come from one local six-player match. Each capture shows the messages visible to the selected client.
+
+| Lobby | Daytime discussion |
+| --- | --- |
+| ![First player connects and sets the player count](docs/lobby.png) | ![Role assignment and public chat during the first day](docs/day-discussion.png) |
+
+| Voting | Night actions |
+| --- | --- |
+| ![Player list, vote totals, and the result](docs/voting.png) | ![Private night prompt shown to the Godfather](docs/night-actions.png) |
