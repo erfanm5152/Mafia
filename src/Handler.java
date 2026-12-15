@@ -24,15 +24,15 @@ public class Handler implements Runnable {
     // writer for write messages
     private PrintWriter printWriter;
     // for check readiness for start the game
-    private boolean isStart;
+    private volatile boolean isStart;
     // for exit from game
-    private boolean exit;
+    private volatile boolean exit;
     // for check scanning
-    private boolean isScan;
+    private volatile boolean isScan;
     // for check getName method
     private boolean isFirst;
     // for check connection
-    private boolean isConnected;
+    private volatile boolean isConnected;
 
     /**
      * Instantiates a new Handler.
@@ -146,8 +146,9 @@ public class Handler implements Runnable {
         } else if (msg.equals("history")) {// for read from file and show history of messages
             gameServer.sendMsg(gameServer.getFile().read(), this);
         } else {// this part for messages that should send to all
-            if (msg.equalsIgnoreCase("start")) { // To declare readiness
+            if (msg.equalsIgnoreCase("start") && person == null) {
                 this.isStart = true;
+                return;
             }
             if (person == null || (person.isAlive() && !person.isMuted() && !person.isPsychologicalSilence())) {
                 // send message to all

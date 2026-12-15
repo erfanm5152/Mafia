@@ -1,6 +1,4 @@
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.PrintWriter;
 import java.net.ConnectException;
 import java.net.Socket;
 import java.util.Scanner;
@@ -26,19 +24,22 @@ public class Client {
      */
     public Client() {
         keyboard = new Scanner(System.in);
-        int port;
-        System.out.println("port ra vared konid : ");
-        port = Integer.parseInt(keyboard.nextLine());
+        System.out.println("Enter the server port:");
+        if (!keyboard.hasNextLine()) {
+            return;
+        }
         try {
+            int port = Integer.parseInt(keyboard.nextLine().strip());
             this.socket = new Socket("127.0.0.1", port);
-            System.out.println("vasl shod");
+            System.out.println("Connected to the server.");
             receive = new Receive(socket, this);
-//            send= new Thread(new Send(socket,this));
             send = new Send(socket, this);
+        } catch (IllegalArgumentException e) {
+            System.err.println("Enter a valid port number.");
         } catch (ConnectException e) {
-            System.exit(1);
+            System.err.println("Could not connect. Start the server and check the port.");
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("Could not open the connection: " + e.getMessage());
         }
     }
 
@@ -46,10 +47,13 @@ public class Client {
      * Start.
      */
     public void start() {
-//        receive.start();
+        if (receive == null || send == null) {
+            return;
+        }
         new Thread(receive).start();
-//        send.start();
-        new Thread(send).start();
+        Thread sender = new Thread(send);
+        sender.setDaemon(true);
+        sender.start();
     }
 
     /**

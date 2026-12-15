@@ -155,9 +155,14 @@ public class GameServer {
             System.out.println("client vasl shod.");
             Handler client = new Handler(socket, "", this);
             if (i == 0) {// get number of players from the first client
-                setNumberOfPlayers(client);
+                if (!setNumberOfPlayers(client)) {
+                    client.closAll();
+                    continue;
+                }
             }
-            clients.add(client);
+            synchronized (this) {
+                clients.add(client);
+            }
             new Thread(client).start();
             sendMsg("be server man khosh amdid.", client);
             i++;
@@ -170,12 +175,15 @@ public class GameServer {
      * Start game.
      */
     public void startGame() {
-        while (true) {
-            if (isStart()) {
-                System.out.println("STRT");
-                break;
+        while (!isStart()) {
+            try {
+                Thread.sleep(25);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return;
             }
         }
+        System.out.println("Game started.");
         initialize();
         distributionOfRoles(persons);
         gameLoop();
@@ -673,13 +681,22 @@ public class GameServer {
      *
      * @param firstClient the first client
      */
-    public void setNumberOfPlayers(Handler firstClient) {
-        sendMsg("tedad bazikon ha ra vared konid: ", firstClient);
-        try {
-            this.numberOfPlayers = Integer.parseInt(firstClient.getScanner().nextLine());
-        } catch (NumberFormatException e) {
-            setNumberOfPlayers(firstClient);
+    private boolean setNumberOfPlayers(Handler firstClient) {
+        Scanner input = firstClient.getScanner();
+        sendMsg("Enter the number of players (at least 5):", firstClient);
+        while (input.hasNextLine()) {
+            try {
+                int playerCount = Integer.parseInt(input.nextLine().strip());
+                if (playerCount >= 5) {
+                    numberOfPlayers = playerCount;
+                    return true;
+                }
+            } catch (NumberFormatException ignored) {
+                // The connection stays open so the player can try again.
+            }
+            sendMsg("Enter a whole number of players (at least 5):", firstClient);
         }
+        return false;
     }
 
     /**
@@ -706,7 +723,7 @@ public class GameServer {
      *
      * @param persons the persons
      */
-    public void distributionOfRoles(ArrayList<Person> persons) {
+    public synchronized void distributionOfRoles(ArrayList<Person> persons) {
         ArrayList<Person> temp = persons;
         Collections.shuffle(temp);
         Collections.shuffle(clients);
@@ -748,7 +765,7 @@ public class GameServer {
      *
      * @return the names
      */
-    public ArrayList<String> getNames() {
+    public synchronized ArrayList<String> getNames() {
         ArrayList<String> names = new ArrayList<>();
         for (Handler temp : clients) {
             if (temp.getPerson() == null || temp.getPerson().isAlive()) {

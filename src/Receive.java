@@ -37,11 +37,8 @@ public class Receive implements Runnable {
      */
     @Override
     public void run() {
-        while (!exit) {
-            if (scanner.hasNextLine()) {
-                String msg = scanner.nextLine();
-                checkMsg(msg);
-            }
+        while (!exit && scanner.hasNextLine()) {
+            checkMsg(scanner.nextLine());
         }
     }
 

@@ -15,7 +15,7 @@ public class Send implements Runnable {
     // client of this thread
     private Client client;
     // for end of thread
-    private boolean exit;
+    private volatile boolean exit;
     // for send messages to server.
     private PrintWriter printWriter;
 
@@ -41,11 +41,9 @@ public class Send implements Runnable {
      */
     @Override
     public void run() {
-        Scanner scanner = new Scanner(System.in);
-        while (!exit) {
-            if (scanner.hasNextLine()) {
-                printWriter.println(scanner.nextLine());
-            }
+        Scanner scanner = client.getKeyboard();
+        while (!exit && scanner.hasNextLine()) {
+            printWriter.println(scanner.nextLine());
         }
     }
 
