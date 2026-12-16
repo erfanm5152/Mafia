@@ -23,6 +23,19 @@ flowchart LR
 
 [Server loop](src/GameServer.java) · [Client](src/Client.java) · [Night actions](src/Night.java)
 
+## Who receives each message
+
+| Message | Recipients |
+| --- | --- |
+| Day and night announcements, the voting roster and vote totals | All connected clients |
+| A public chat line from an eligible sender | The other connected clients. The server also appends the line to the session transcript. |
+| Your role assignment | Your client |
+| First-night Mafia introductions | Clients with a Mafia role |
+| The doctor's name during the introduction | The Mayor, when that role is in the match |
+| A response to `history` | The client that requested it |
+
+The [connection handler](src/Handler.java) writes public chat and returns the transcript. [The server](src/GameServer.java) routes role assignments and introductions, while [the night coordinator](src/Night.java) moves the session through the role actions.
+
 ## Play locally
 
 Use JDK 16 or later. From the repository root in PowerShell:
