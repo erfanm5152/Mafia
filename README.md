@@ -2,6 +2,27 @@
 
 A multiplayer console implementation of Mafia, written in Java for the second-semester Advanced Programming course at Amirkabir University of Technology. One process hosts the game and each player runs their own client. The server assigns hidden roles and coordinates discussion, voting, and night actions.
 
+## Problem
+
+Run a game of Mafia across separate terminals while keeping roles and night choices visible only to the relevant players. The session needs a common lobby, public discussion, voting, and a way to advance all connected clients together.
+
+## Solution
+
+One server maintains the session and a handler for each client. The client has separate threads for typed input and incoming messages, so public chat and role prompts can arrive while a player is deciding what to enter. The server broadcasts lobby and day messages, sends role-specific prompts to selected clients, and coordinates when voting and night actions begin. Role classes encapsulate the actions exposed during those phases.
+
+```mermaid
+flowchart LR
+    lobby["Lobby and ready checks"] --> roles["Assign hidden roles"]
+    roles --> day["Daytime discussion"]
+    day --> vote["Voting and result"]
+    vote --> night["Role-specific night actions"]
+    night --> result{"Winning side?"}
+    result -->|Continue| day
+    result -->|Complete| end_game["Announce result"]
+```
+
+[Server loop](src/GameServer.java) · [Client](src/Client.java) · [Night actions](src/Night.java)
+
 ## Play locally
 
 Use JDK 16 or later. From the repository root in PowerShell:
